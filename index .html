@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>單舉站位手冊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE everyday: a team handbook for review, friendly and exact
+   IDEA the coach's tactics board: a real half court you can flip through rotation by rotation
+   PICTURE the interactive court, tokens that slide from serve-receive to base positions
+   COLOUR court blue band, orange court floor, white text pages, volleyball yellow for the selected player
+   TYPE Noto Sans TC 900 titles, Noto Sans TC text
+   LAYOUT laptop: court left, rotation + player panel right; phone: title, court, controls, panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1626);--band:light-dark(#1d4f91,#132c52);--ink:light-dark(#14202f,#e8eef7);--soft:light-dark(#566477,#a6b3c5);--card:light-dark(#ffffff,#16233a);--line:light-dark(#d9e0ea,#2a3a55);--opt:light-dark(#f3f6fa,#1d2c46);--yel:#ffc928;--floor:#e9853a;--floor2:#d9742b;--ok:light-dark(#1d8a4e,#4cc884);--okbg:light-dark(#e4f5ea,#173a2a);--no:light-dark(#c8352a,#ff7a6e);--nobg:light-dark(#fbe7e5,#3e1f22)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+a{color:light-dark(#1d4f91,#8fbaf5)}
+.wrap{max-width:1100px;margin:0 auto}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px;font-weight:500}
+nav a:hover,nav a:focus-visible{background:var(--opt);outline:none}
+.hero{padding-top:clamp(22px,3vw,36px)}
+h1{font-weight:900;font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.lead{margin:0 0 6px;color:var(--soft);max-width:62ch}
+.how{margin:14px 0 0;padding:0;list-style:none;counter-reset:h;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.how li{counter-increment:h;background:var(--opt);border-radius:12px;padding:12px 14px 12px 48px;position:relative;font-size:15px;line-height:1.5}
+.how li::before{content:counter(h);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--band);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.how b{display:block;margin-bottom:2px}
+.howbox{margin-top:10px}
+.howbox summary{cursor:pointer;font-weight:700;color:var(--band);padding:10px 0;min-height:44px;list-style:revert}
+:root[data-theme=dark] .howbox summary{color:#8fbaf5}
+.rotbar{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.rl{flex:none;font-size:15px;color:var(--soft)}
+.rots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;flex:1}
+.rots .chip{padding:6px 0;font-size:17px;font-weight:700;min-height:44px;border-radius:12px}
+.seg{margin:10px 0 6px;width:100%}
+.seg .chip{flex:1}
+.arrows{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:6px}
+.arrows .chip{white-space:nowrap;flex:none}
+.swipe{font-size:13px;color:var(--soft);text-align:center}
+.sec{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.sec h4{margin:0;font-size:15px;color:var(--soft);font-weight:500}
+@media(min-width:821px){.swipe{display:none}}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:22px;align-items:start}
+.courtbox{background:var(--opt);border-radius:18px;padding:14px}
+.court{width:100%;height:auto;display:block}
+.tok{cursor:pointer;transition:transform .55s cubic-bezier(.3,.7,.2,1),opacity .3s}
+.tok circle{stroke:#14202f;stroke-width:2}
+.tok text{font-weight:700;font-size:13px;fill:#14202f;pointer-events:none}
+.tok .sub{font-size:9.5px;font-weight:500}
+.tok.dim{opacity:.6}
+.tok.sel circle.ring{stroke:var(--yel);stroke-width:4;fill:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font:inherit;font-size:15px;padding:8px 14px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band);font-weight:700}
+.chip:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.seg{display:flex;gap:0;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;display:flex}
+.seg .chip{border:0;border-radius:0}
+.panel{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(18px,2.6vw,26px);border:1px solid var(--line)}
+.panel h2{margin:0 0 4px;font-size:clamp(22px,3vw,28px);line-height:1.2}
+.panel .tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--yel);color:#14202f;margin:4px 6px 0 0}
+.rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 6px;text-align:center}
+.rows div{background:var(--opt);border-radius:10px;padding:6px 4px;font-size:15px}
+.rows div small{display:block;color:var(--soft);font-size:13px}
+.rows .front{background:light-dark(#e2f0e6,#1d3a2b)}
+.pl{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.pl h3{margin:0 0 6px;font-size:19px}
+.pl dl{margin:0;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:6px 10px;font-size:15px}
+.pl dt{color:var(--soft)}
+.pl dd{margin:0}
+.who{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}
+.who .chip{color:var(--ink);border-color:var(--line);font-size:14px;padding:6px 0;min-height:44px;border-radius:12px}
+.who .chip[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.hint{font-size:14px;color:var(--soft);margin:8px 0 0}
+.doc{border-top:1px solid var(--line)}
+.doc .wrap{max-width:820px}
+.doc h2{font-size:clamp(24px,3.4vw,32px);line-height:1.2;margin:0 0 14px;letter-spacing:-.01em}
+.doc h3{font-size:22px;margin:34px 0 10px;padding-top:6px}
+.doc p,.doc li{max-width:70ch}
+.doc table{border-collapse:collapse;width:100%;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{background:var(--opt)}
+.scroll{overflow-x:auto}
+.quiz{background:var(--opt)}
+.quiz h2{color:var(--ink);margin:0 0 6px;font-size:clamp(24px,3.4vw,32px)}
+.quiz .lead{margin-bottom:0}
+.qr{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 18px}
+.dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:var(--card);flex:none}
+.dot.done{background:var(--band);border-color:var(--band)}
+.dot.done.ok{background:var(--yel);border-color:var(--yel)}
+.dot.now{border-color:var(--yel);box-shadow:0 0 0 3px rgba(255,201,40,.35)}
+.dot.gap{width:2px;border:0;background:var(--line);border-radius:0;margin:0 4px}
+.qc{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:clamp(20px,4vw,32px);max-width:760px}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:14px;margin-bottom:10px}
+.meta b{color:var(--ink)}
+.qc h3{font-size:clamp(19px,3vw,23px);line-height:1.4;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--opt);border:2px solid transparent;border-radius:12px;padding:13px 15px;min-height:52px;cursor:pointer}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--card);border:1px solid var(--line)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.right .k{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{background:var(--nobg);border-color:var(--no)}
+.opt.wrong .k{background:var(--no);color:#fff;border-color:var(--no)}
+.opt:focus-visible,.btn:focus-visible,.pos:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.fb{margin-top:16px;border-radius:12px;padding:14px 16px;border-left:5px solid var(--ok);background:var(--okbg)}
+.fb.bad{border-left-color:var(--no);background:var(--nobg)}
+.fb strong{display:block;margin-bottom:4px}
+.fb .ref{margin-top:8px;font-size:14px;color:var(--soft)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;justify-content:flex-end}
+.btn{font:inherit;font-weight:700;border-radius:12px;padding:12px 22px;min-height:48px;cursor:pointer;border:2px solid var(--band);background:var(--band);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.poss{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.pos{font:inherit;text-align:left;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--opt);color:var(--ink);cursor:pointer;min-height:72px}
+.pos b{display:block;font-size:18px}
+.pos span{font-size:14px;color:var(--soft)}
+.score{display:flex;gap:28px;flex-wrap:wrap;margin:6px 0 16px}
+.score div{font-size:14px;color:var(--soft)}
+.score b{display:block;font-size:clamp(32px,6vw,44px);line-height:1.1;color:var(--ink);font-weight:900}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.list li{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.list .q{font-weight:700}
+.list .r{font-size:14px;color:var(--soft)}
+.note{color:var(--soft);font-size:14px;margin-top:14px}
+footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;text-align:center}
+@media(max-width:820px){.board{grid-template-columns:minmax(0,1fr);gap:14px}.courtbox{padding:10px}}
+@media(max-width:600px){.how{gap:2px}.how li{background:none;padding:6px 0 6px 36px;font-size:14px}.how li::before{left:0;top:7px}.how b{display:inline;margin-right:6px}.doc table{font-size:13px}.doc th,.doc td{padding:6px 5px}.row .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){.tok{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="章節"><div class="wrap">
+<a href="#court">互動球場</a><a href="#codes">代號</a><a href="#rules">三條規則</a><a href="#receive">接發球</a><a href="#base">攻防換位</a><a href="#cards">位置卡</a><a href="#terms">名詞</a><a href="#quiz">測驗</a>
+</div></nav>
+
+<header class="hero band" id="court">
+<div class="wrap">
+<h1>單舉站位手冊</h1>
+<details class="howbox" id="howbox"><summary>怎麼使用這個網站</summary><ol class="how">
+<li><b>選輪轉</b>按「舉球在幾號位」，或用「上一輪／下一輪」一輪一輪看（電腦也可以按鍵盤左右鍵）。</li>
+<li><b>切換時間點</b>「發球瞬間」是接發時站的位置，「發球後」是球發出去之後要跑到的位置。</li>
+<li><b>點自己的位置</b>點球場上的人，或位置按鈕，看她這一輪站哪、要做什麼、要注意什麼。</li>
+<li><b>往下讀觀念</b>規則、接發、位置卡都在下面，上方的選單可以直接跳過去。</li>
+<li><b>最後做測驗</b>在頁面最下面，答錯的題目會告訴你回去看哪一段。</li>
+</ol></details>
+<div class="board">
+  <div class="courtbox">
+    <div class="rotbar"><span class="rl">舉球在</span><div class="rots" id="rots" role="group" aria-label="選輪轉"></div><span class="rl">號位</span></div>
+    <div class="seg" role="group" aria-label="時間點">
+      <button class="chip" id="m-recv" aria-pressed="true">發球瞬間（接發）</button>
+      <button class="chip" id="m-base" aria-pressed="false">發球後</button>
+    </div>
+    <svg class="court" id="court-svg" viewBox="0 0 300 352" role="img" aria-label="半場站位圖，可以左右滑動換輪轉"></svg>
+    <div class="arrows">
+      <button class="chip" id="prev" aria-label="上一輪">← 上一輪</button>
+      <span class="swipe">手機可以左右滑球場換輪轉</span>
+      <button class="chip" id="next" aria-label="下一輪">下一輪 →</button>
+    </div>
+  </div>
+  <div class="panel" id="panel" aria-live="polite"></div>
+</div>
+</div>
+</header>
+
+<section class="doc band" id="codes"><div class="wrap"><h2>先看這裡：我們打單舉，六個位置各有代號</h2>
+<p>我們打單舉（5-1）：全場只有一位舉球負責傳第二球，其他五人各有固定位置。記住下面六個代號，之後的圖和說明都會用這些代號。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>代號</th>
+<th>位置</th>
+<th>發球順序</th>
+<th>對角是誰</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>舉</td>
+<td>舉球</td>
+<td>第 1 個</td>
+<td>背</td>
+</tr>
+<tr>
+<td>砲1</td>
+<td>大砲（主攻）</td>
+<td>第 2 個</td>
+<td>砲2</td>
+</tr>
+<tr>
+<td>中1</td>
+<td>攔中（快攻）</td>
+<td>第 3 個</td>
+<td>中2</td>
+</tr>
+<tr>
+<td>背</td>
+<td>副攻（舉球對角）</td>
+<td>第 4 個</td>
+<td>舉</td>
+</tr>
+<tr>
+<td>砲2</td>
+<td>大砲（主攻）</td>
+<td>第 5 個</td>
+<td>砲1</td>
+</tr>
+<tr>
+<td>中2</td>
+<td>攔中（快攻）</td>
+<td>第 6 個</td>
+<td>中1</td>
+</tr>
+<tr>
+<td>自由</td>
+<td>自由球員</td>
+<td>不發球</td>
+<td>輪到後排的攔中</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>發球順序口訣：舉 → 砲 → 中。</strong> 舉球發完，下一個是砲，再來是中，一圈是 舉、砲1、中1、背、砲2、中2。不管在場上還是場下，都幫忙互相盯發球順序，不要轉錯。</li>
+<li><strong>「對角」的意思：</strong> 兩個人永遠一前一後站在相反的位置。所以前排一定剛好是「1 個砲 + 1 個中 + 舉或背其中一個」，後排也是。</li>
+<li><strong>號位：</strong> 面對球網，前排由左到右是 4、3、2 號位，後排由左到右是 5、6、1 號位。1 號位就是發球的人。</li>
+<li><strong>輪轉的叫法：</strong> 我們用「舉球在幾號位」來叫每一個輪轉。得到發球權時，全隊順時針轉一格，舉球依序走過 1 → 6 → 5 → 4 → 3 → 2 號位。</li>
+<li><strong>砲1／砲2、中1／中2 怎麼分：</strong> 發球順序緊接在舉球後面的是砲1、中1，另一位是砲2、中2。兩個人做的事不一樣，「各位置責任卡」會分開說明。</li>
+</ul></div></section>
+<section class="doc band" id="rules"><div class="wrap"><h2>三條一定要懂的規則</h2>
+<p>站位只在「發球那一瞬間」受限制，球一發出去就能自由換位；但後排的人不管跑到哪裡，都還是後排。以下依 <a href="https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN-v05.pdf" target="_blank" rel="noopener">FIVB 官方規則 2025–2028</a> 核對。</p>
+<p><strong>1. 發球瞬間不能越位（前後、左右）</strong></p>
+<ul>
+<li>前後：後排的人要比「正前方」那位前排離網更遠。5 在 4 後面、6 在 3 後面、1 在 2 後面。</li>
+<li>左右：同一排要保持順序。前排 4 在 3 左邊、3 在 2 左邊；後排 5 在 6 左邊、6 在 1 左邊。</li>
+<li>只要跟「緊鄰的那幾個人」比，其他人不用管。所以我們的站位圖才會有人貼著站、有人躲在角落。</li>
+<li>犯規就是「位置錯誤」：對手得分並拿到發球權。發球順序錯了（輪轉錯誤）也一樣失分。</li>
+</ul>
+<p><strong>2. 發球後自由換位，但後排永遠是後排</strong></p>
+<ul>
+<li>發球一出手，就可以跑到自己負責的攻防位置（見「攻防換位」）。</li>
+<li>後排的人不能攔網。</li>
+<li>後排的人要攻擊，必須從 3m線後面起跳；在線內只能打低於網子高度的球。</li>
+<li>舉球在後排時也一樣：可以傳，但不能在網前把高於網的球直接打過去（二次攻擊）。</li>
+</ul>
+<p><strong>3. 自由球員的規則</strong></p>
+<ul>
+<li>只能換後排的人，我們用來換「輪到後排的攔中」。</li>
+<li>不算正常換人次數、沒有次數限制，但兩次替換之間要打完一球。</li>
+<li>不能發球、不能攔網，也不能把高於網的球打過去。</li>
+<li>她在 3m線內用高手傳球，隊友就不能在網上方扣。要幫忙舉球時，在 3m線後舉，或用低手。</li>
+<li><strong>什麼時候換：</strong> 死球之後、裁判鳴哨讓發球之前。哨響之後就不能換了。</li>
+<li><strong>從哪裡換：</strong> 從我們休息區那一側的邊線，在 3m線到端線之間進出（<a href="https://www.Uiltexas.org/files/athletics/vb-libero-transition.pdf" target="_blank" rel="noopener">參考</a>）。</li>
+<li><strong>怎麼輪：</strong> 攔中轉到後排時，自由上場換她；自由轉到 4 號位（前排）之前要下場，換回原本的攔中。攔中輪到 1 號位、我們發球時，先由攔中自己發，失去發球權後自由再上場。</li>
+<li><strong>場下的攔中：</strong> 記住自己是被換下的那一位，快輪到要回前排時，主動到換人區等。</li>
+</ul></div></section>
+<section class="doc band" id="receive"><div class="wrap"><h2>接發球：固定 3 人接，其他人準備攻擊</h2>
+<p><strong>先弄清楚時間順序：</strong> 發球的瞬間，站在上面互動球場「發球瞬間」的位置；球一發出去，就跑到「發球後」的固定位置。</p>
+<p>接發球只由「2 個大砲 + 自由」三個人負責，副攻先不接。這也是一般競爭型球隊最常見的分工：讓舉球和攔中省下接球的時間，提早準備進攻（<a href="https://hoopsking.com/blogs/default-blog/volleyball-serve-receive-drills-formations" target="_blank" rel="noopener">參考</a>）。</p>
+<ul>
+<li><strong>接發組（3 人）：</strong> 站成微弧形，依對手發球的位置微調。兩人中間的球事前說好誰接，不要互相讓。</li>
+<li><strong>其他人：</strong> 盯貼網小球、底線，幫忙喊 In / Out。同時判斷球路，退到攻擊位置準備扣球；球沒接好，就趕快補位救球。</li>
+</ul>
+<p><strong>每個輪轉誰接哪一塊（從我們的場內往網看）</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>輪轉</th>
+<th>左</th>
+<th>中</th>
+<th>右</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>舉球在 1 號位</td>
+<td>砲2</td>
+<td>自由（替中2）</td>
+<td>砲1</td>
+</tr>
+<tr>
+<td>舉球在 6 號位</td>
+<td>砲2</td>
+<td>自由（替中2）</td>
+<td>砲1</td>
+</tr>
+<tr>
+<td>舉球在 5 號位</td>
+<td>砲2</td>
+<td>砲1</td>
+<td>自由（替中1）</td>
+</tr>
+<tr>
+<td>舉球在 4 號位</td>
+<td>砲2</td>
+<td>砲1</td>
+<td>自由（替中1）</td>
+</tr>
+<tr>
+<td>舉球在 3 號位</td>
+<td>砲1</td>
+<td>自由（替中1）</td>
+<td>砲2</td>
+</tr>
+<tr>
+<td>舉球在 2 號位</td>
+<td>砲1</td>
+<td>砲2</td>
+<td>自由（替中2）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>六個輪轉加起來，每個人接哪裡的次數</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>左</th>
+<th>中</th>
+<th>右</th>
+<th>重點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>砲2</td>
+<td>4</td>
+<td>1</td>
+<td>1</td>
+<td>左邊接得最多</td>
+</tr>
+<tr>
+<td>砲1</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>左、中、右都會輪到</td>
+</tr>
+<tr>
+<td>自由</td>
+<td>0</td>
+<td>3</td>
+<td>3</td>
+<td>只守中間和右邊，但要守的範圍最大</td>
+</tr>
+</tbody>
+</table></div>
+<p>只要看自己那一列：數字越大，代表那一區是你最常接發的位置，練接發時就先練這一區。自由那一列，是她替兩個攔中上場時加起來的次數。</p></div></section>
+<section class="doc band" id="base"><div class="wrap"><h2>攻防換位：發球後每個人回到自己的位置</h2>
+<p>發球一出手就沒有越位問題，每個人直接跑到自己的位置。不管哪一個輪轉，打起來都是這個樣子。</p>
+<p>上面的互動球場切到「發球後」，就能看到每個人跑到哪裡。</p>
+<ul>
+<li><strong>前排：</strong> 大砲（左）／攔中（中）／舉球或副攻（右）。舉球和副攻是對角，所以前排右邊永遠是其中一個。</li>
+<li><strong>後排：</strong> 自由（左）／大砲（中）／舉球或副攻（右）。舉球在後排時從右後方切入網前舉球，距離最短。</li>
+<li><strong>攔中和自由：</strong> 攔中轉到後排就跟自由換，讓自由上來接球。攔中在場下要隨時盯著場上狀況，輪到前排就準備再上場。</li>
+<li><strong>口訣：</strong> 球在對方那邊 → 前排準備攔網；球在我們這邊 → 退開準備攻擊。</li>
+</ul></div></section>
+<section class="doc band" id="cards"><div class="wrap"><h2>各位置責任卡</h2>
+<p>每張卡先寫「適合誰、先練什麼、上手標準」，再用同樣的順序寫：進攻、攔網、接發與防守、保護補位、喊話、常見錯誤，最後是「在我們隊上」的分工。前面整理自網路資料，是哪一隊都通用的職責；最後一段是照我們的站位。輪轉都用「舉球在幾號位」來說。</p>
+<p><strong>全隊共通：保護攻擊手(cover)(ㄎㄚˋ把)</strong></p>
+<p>隊友扣球時，其他人不要站著看，要圍過去準備接被攔回來的球。我們用「兩短三長」：離攻擊手最近、來得及過去的兩個人貼近（短），另外三個人守長、拉開站，不要往裡面擠。也有球隊用「三短兩長」，兩種都是常見的打法（<a href="https://www.sportplan.net/drills/Volleyball/trends/attack-coverage-protecting-hitter-block-2025-09.jsp" target="_blank" rel="noopener">參考</a>、<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6006527/" target="_blank" rel="noopener">參考</a>）。</p>
+<ul>
+<li>大砲在左邊打：攔中、後排左（自由）貼近；舉球剛舉完球來不及過去，跟後排中、後排右一起守長。</li>
+<li>背在右邊打：舉球、後排中貼近；攔中剛跑完快攻來不及過去，跟前排大砲、自由一起守長。</li>
+<li>攔中打快攻：兩邊的人（前排大砲和舉球）貼近夾著她；後排三個人守長，不要往裡面擠。</li>
+</ul>
+<p><strong>全隊共通：發球</strong></p>
+<p>除了自由，每個位置都要發球。發球是唯一完全由自己控制的一球，先求發進，再求發到對的地方。</p>
+<ul>
+<li><strong>順序：</strong> 舉 → 砲1 → 中1 → 背 → 砲2 → 中2。自由不能發球，攔中輪到 1 號位要自己發。</li>
+<li><strong>先求發進：</strong> 剛開始打球的隊伍，重點是減少失誤、逼對方一定要接（<a href="https://www.theartofcoachingvolleyball.com/10-tips-for-youth-serving/" target="_blank" rel="noopener">參考</a>）。</li>
+<li><strong>再發到對的地方：</strong> 發給對方接發較弱的人、剛換上場的人、上一球失誤的人，或兩個接球員中間的縫（<a href="https://usavolleyball.org/resource/thoughts-on-service/" target="_blank" rel="noopener">參考</a>、<a href="https://www.theartofcoachingvolleyball.com/serving-to-the-seams/" target="_blank" rel="noopener">參考</a>）。</li>
+<li><strong>不要洩漏目標：</strong> 不管發哪裡，準備動作都一樣。</li>
+<li><strong>發完馬上進場：</strong> 發球後直接回到自己的防守位置，不要站在底線看球。</li>
+</ul>
+<p><strong>全隊共通：機會球</strong></p>
+<ul>
+<li><strong>誰接：</strong> 原則上由自由接；球落在別人附近，就直接接起來，或由最有把握的人接。</li>
+<li><strong>一定要喊：</strong> 不管誰接，接之前都要先喊，其他人聽到就退開準備攻擊。</li>
+</ul>
+<h3 id="card-setter">舉球：全隊的指揮</h3>
+<p>舉球負責第二球，每一次進攻由誰打、怎麼打，都是她決定的。</p>
+<ul>
+<li><strong>適合誰：</strong> 判斷快、敢指揮；腳步快、手指觸球穩，身高不是重點。</li>
+<li><strong>先練：</strong> ①高手傳球穩定 ②從後排切入舉球位 ③4 號位高球舉穩</li>
+<li>
+<p><strong>上手標準：</strong> 接發的球到之前已經就位；4 號位高球 10 球有 7 球打點一致。</p>
+</li>
+<li>
+<p><strong>進攻：</strong> 判斷每一球要給誰，把球舉到攻擊手好打的位置。找出對手最強和最弱的攔網，把球分到弱的那一邊。</p>
+</li>
+<li><strong>攔網：</strong> 前排時守右邊，攔對方的大砲。</li>
+<li><strong>接發與防守：</strong> 不接發球；後排時守右邊，接住後馬上讓出第二球。</li>
+<li><strong>保護補位：</strong> 舉完球不要停在原地：背打的時候貼過去保護；大砲打的時候來不及貼近，就守長。</li>
+<li><strong>喊話：</strong> 接發球和機會球之前，先跟攻擊手說好要打什麼；第一球被自己接到時，大聲喊讓別人舉。</li>
+<li><strong>常見錯誤：</strong> 發球後太慢到位；只舉給同一個人，對手很快就看懂；忘記自己是前排還是後排。</li>
+</ul>
+<p>在我們隊上：</p>
+<ul>
+<li>發球一出手就切入網前右邊，越快到位，攻擊手越有選擇。</li>
+<li>舉球在前排時，只有兩個攻擊手，要更注意分球，也要在右邊攔網。</li>
+<li>在後排時，不能在 3m線內把「整顆高於網頂」的球直接打或推過網（例如跳起來把第二球吊過去）。判斷看的是球的高度，不是手；跳起來舉給隊友不受影響（<a href="https://www.worldofvolley.com/latest_news/71535/official-volleyball-rules-part-23-playing-actions-attack-hit.html" target="_blank" rel="noopener">FIVB 13.3.3</a>）。</li>
+</ul>
+<p>資料：<a href="https://www.stack.com/?p=317291" target="_blank" rel="noopener">STACK</a>、<a href="https://sites.google.com/marionville.us/marionvillevolleyball/keys-to-success/setter" target="_blank" rel="noopener">Marionville Volleyball</a>、<a href="https://en.volleyballworld.com/news/what-are-the-positions-and-roles-in-volleyball" target="_blank" rel="noopener">Volleyball World</a></p>
+<h3 id="card-oh">大砲（砲1、砲2）：主要得分手＋主要接球員</h3>
+<p>大砲是最全面的位置：攻擊、接發、防守、攔網都要做，而且前後排都在場上。</p>
+<ul>
+<li><strong>適合誰：</strong> 接發和攻擊都願意扛；體力撐得住一整天的連續比賽。</li>
+<li><strong>先練：</strong> ①左、中、右接發 ②接發後退出來助跑 ③沒到位的高球也能打</li>
+<li>
+<p><strong>上手標準：</strong> 接發平均 2 分以上（0～3 分制）；接發後 10 次有 7 次能完整助跑。</p>
+</li>
+<li>
+<p><strong>進攻：</strong> 大砲通常拿到最多球，接不到位的亂球也常交給她。後排時可以打後排攻擊。</p>
+</li>
+<li><strong>攔網：</strong> 在左邊跟攔中一起雙摳（兩人併攔），攔對方的背。</li>
+<li><strong>接發與防守：</strong> 主要接發球員；後排時守中間。</li>
+<li><strong>轉換：</strong> 攔完網或接完球，先離開網子、再往外邊退，留出助跑距離（<a href="https://www.theartofcoachingvolleyball.com/transition-approach/" target="_blank" rel="noopener">參考</a>）。</li>
+<li><strong>喊話：</strong> 讀對手的防守，喊出對方的攻擊手；接發時跟自由說好中間的球誰接。</li>
+<li><strong>常見錯誤：</strong> 攔完網還站在網前，等球來才退，結果沒有助跑。</li>
+</ul>
+<p>在我們隊上（兩個人都是固定接發組，發球後前排守左、後排守中）：</p>
+<ul>
+<li><strong>砲1：</strong> 接發左、中、右各輪到 2 次，是最需要全方位接球的人。舉球在 1、3、2 號位時站前排；其中舉球在 3、2 號位時前排只有兩個攻擊手，她就是最主要的得分點。舉球1號位會要跟背互換，打一輪右邊的攻擊後去發球，重新到前排才回到左邊攻擊位子。</li>
+<li><strong>砲2：</strong> 左邊接發的主力，六個輪轉有 4 個在左邊接。舉球在 6、5、4 號位時站前排；舉球在 4 號位時前排只有兩個攻擊手，她就是最主要的得分點。</li>
+<li><strong>副攻也可以練：</strong> 大砲人比較多，副攻比較缺人。想上場的話，可以順便練右邊的助跑、背和攔網，多一個上場的機會。但想打大砲，接發球一定要顧好。</li>
+</ul>
+<p>資料：<a href="https://www.dickssportinggoods.com/protips/sports-and-activities/volleyball/volleyball-101-volleyball-positions-and-their-roles" target="_blank" rel="noopener">DICK'S Pro Tips</a>、<a href="https://www.nike.com/a/volleyball-court-positions" target="_blank" rel="noopener">Nike</a>、<a href="https://www.theartofcoachingvolleyball.com/outside-hitter-footwork/" target="_blank" rel="noopener">The Art of Coaching Volleyball</a></p>
+<h3 id="card-mb">攔中（中1、中2）：網前第一道防線</h3>
+<p>攔中是攔網主力，站在網前正中間，左右兩邊都要攔。</p>
+<ul>
+<li><strong>適合誰：</strong> 高或彈跳好、橫移快；拿不到球也照樣助跑當誘餌。</li>
+<li><strong>先練：</strong> ①攔網橫移步法 ②看對方舉球的手 ③跟舉球練熟一種快攻</li>
+<li>
+<p><strong>上手標準：</strong> 對方舉兩邊都能雙摳不留縫；快攻 10 球有 6 球扣進。</p>
+</li>
+<li>
+<p><strong>進攻：</strong> 在舉球前面或背後打快球。就算沒拿到球也每球都要跳，讓對方攔網猶豫，幫大砲和背拉開空間。</p>
+</li>
+<li><strong>攔網：</strong> 看對方舉球的手，判斷球要去哪裡，再快速橫移到兩邊，跟隊友雙摳，中間不留縫。</li>
+<li><strong>接發與防守：</strong> 不接發球；輪到後排就換自由下場。</li>
+<li><strong>轉換：</strong> 攔完網馬上退開再助跑，練「攔網→後退→助跑」的步法。</li>
+<li><strong>喊話：</strong> 手有碰到球，一定要大聲喊「touch」。碰到攔網再出界是對方得分，你先喊，後排才知道這球要追。攔哪個方向則是比賽前就跟後排說好，臨時喊來不及。</li>
+<li><strong>常見錯誤：</strong> 用猜的不用看的；只看球不看舉球的手；沒拿到球就不跳。</li>
+</ul>
+<p>在我們隊上（兩個人都不接發，在場下時盯著場上狀況準備再上）：</p>
+<ul>
+<li><strong>中1：</strong> 舉球在 1、6、2 號位時站前排。快攻起點每輪不同：舉球在 1 號位直接在中間；在 6 號位從右邊上中間；在 2 號位從左邊斜切到中間。舉球在 5 號位、輪到我們發球時，要自己發球。</li>
+<li><strong>中2：</strong> 舉球在 5、4、3 號位時站前排。舉球在 5、4 號位時從左邊斜切到中間；在 3 號位時貼著舉球，打 2 號位快攻或背。舉球在 2 號位、輪到我們發球時，要自己發球。</li>
+</ul>
+<p>資料：<a href="https://www.stack.com/?p=317291" target="_blank" rel="noopener">STACK</a>、<a href="https://usavolleyball.org/resource/five-ways-to-more-blocking-success/" target="_blank" rel="noopener">USA Volleyball：攔網</a>、<a href="https://volleyballvault.com/volleyball-middle-blocker-tips/" target="_blank" rel="noopener">Volleyball Vault</a></p>
+<h3 id="card-opp">副攻（背）：右邊攻擊＋攔對方大砲</h3>
+<p>副攻跟舉球對角，守右邊，是大砲以外的第二個得分選擇。</p>
+<ul>
+<li><strong>適合誰：</strong> 攔網好、敢攻擊、願意接手舉第二球；想打邊線攻擊、但接發還不穩的人，可以從這裡開始。左撇子特別推薦：在右邊扣球時，球不用越過身體就在好打的那一側（<a href="https://volleyballvault.com/opposite-hitter-volleyball-position/" target="_blank" rel="noopener">參考</a>）。</li>
+<li><strong>先練：</strong> ①攔對方大砲，跟攔中一起雙摳 ②攔完網馬上退到 3m線外再助跑 ③不到位的高球也能在 2 號位扣進</li>
+<li>
+<p><strong>上手標準：</strong> 對方大砲扣球時，能跟攔中一起起跳、雙摳不留縫；舉球接第一球、由別人舉高球到 2 號位時，10 球有 6 球扣進對方場內。</p>
+</li>
+<li>
+<p><strong>進攻：</strong> 前排右邊攻擊，後排也能打後排攻擊。</p>
+</li>
+<li><strong>攔網：</strong> 站右邊正對對方大砲，對方大砲拿球最多，所以副攻攔網機會最多，要很會攔。</li>
+<li><strong>接發與防守：</strong> 先不接發；後排時守右邊。</li>
+<li><strong>替補舉球：</strong> 舉球接了第一球時，常由副攻幫忙舉第二球。這件事隊上要事前說好由誰負責。</li>
+<li><strong>喊話：</strong> 攔網前跟攔中確認起跳時機。</li>
+<li><strong>常見錯誤：</strong> 跑位慢了沒有助跑；跟攔中雙摳時沒靠攏，中間留縫。</li>
+</ul>
+<p>在我們隊上：</p>
+<ul>
+<li>先不接發球。發球後前排、後排都守右邊。</li>
+<li>舉球在 1、6、5 號位時站前排，三輪跑法都不同：舉球在 1 號位時先在左邊打一顆再跟砲換；在 6 號位時從中間跑到右邊；在 5 號位時先往後退再上右邊。</li>
+<li>舉球在 3、4 號位時後排要準備後排攻擊。</li>
+<li><strong>大砲也可以練：</strong> 副攻和大砲都是邊線攻擊手，兩邊都可以努力。想往大砲走的話，接發球要練起來。</li>
+</ul>
+<p>資料：<a href="https://www.nike.com/a/volleyball-court-positions" target="_blank" rel="noopener">Nike</a>、<a href="https://www.dickssportinggoods.com/protips/sports-and-activities/volleyball/volleyball-101-volleyball-positions-and-their-roles" target="_blank" rel="noopener">DICK'S Pro Tips</a>、<a href="https://en.volleyballworld.com/news/what-are-the-positions-and-roles-in-volleyball" target="_blank" rel="noopener">Volleyball World</a></p>
+<h3 id="card-lib">自由：防守指揮</h3>
+<p>自由只在後排，專門接發和防守，是後排的指揮。</p>
+<ul>
+<li><strong>適合誰：</strong> 反應快、不怕球、敢喊；穩定比漂亮重要，身高不是重點。</li>
+<li><strong>先練：</strong> ①中間和右邊接發 ②防守低姿勢 ③兩人中間的球先喊</li>
+<li>
+<p><strong>上手標準：</strong> 接發平均 2 分以上；兩人中間的球都有先喊。</p>
+</li>
+<li>
+<p><strong>進攻：</strong> 不打高於網的球。舉球接了第一球時可以幫忙舉，但要在 3m線後用高手，或在線內用低手。</p>
+</li>
+<li><strong>攔網：</strong> 不能攔網，也不能發球（<a href="https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN-v05.pdf" target="_blank" rel="noopener">FIVB 規則</a>）。</li>
+<li><strong>接發與防守：</strong> 把第一球穩穩傳給舉球。兩人中間的球，離球近的人在前面接，遠的人在後面補（<a href="https://us.humankinetics.com/blogs/excerpt/correct-positioning-key-to-volleyball-defense" target="_blank" rel="noopener">參考</a>）。</li>
+<li><strong>保護補位：</strong> 大砲在左邊打時，她在後排左，要貼過去保護。</li>
+<li><strong>喊話：</strong> 這個位置最重要的事：一直說話，喊出對方的攻擊手、喊「我來」。</li>
+<li><strong>常見錯誤：</strong> 太安靜，兩個人一起讓球落地。</li>
+</ul>
+<p>在我們隊上：</p>
+<ul>
+<li>替輪到後排的攔中上場。</li>
+<li>接發只守中間（3 次）和右邊（3 次），兩人中間的球由她叫。</li>
+<li>發球後守後排左邊。</li>
+</ul>
+<p>資料：<a href="https://www.stack.com/?p=317291" target="_blank" rel="noopener">STACK</a>、<a href="https://georgiadogs.com/news/2009/11/20/Leaders_On_The_Court_Setter_Libero" target="_blank" rel="noopener">Georgia Bulldogs</a></p>
+<h3 id="card-pair">同一個位置的兩個人，差在哪裡</h3>
+<p>我們的發球順序是「舉 → 砲1 → 中1 → 背 → 砲2 → 中2」，也就是攔中排在舉球前一個發球。這是大部分隊伍用的排法，教練們普遍偏好它，因為接發陣型比較乾淨（<a href="https://coachingvb.com/setting-starting-rotation-5-1/" target="_blank" rel="noopener">參考</a>）。</p>
+<p>在這個排法裡，兩個大砲、兩個攔中做的事不太一樣。關鍵在舉球在前排的三輪（舉球在 4、3、2 號位）：前排只有兩個攻擊手，最容易失分，差別就在誰要扛這三輪。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>前排的輪轉</th>
+<th>只有兩個攻擊手的輪轉</th>
+<th>其他差別</th>
+<th>適合放誰</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>砲1</td>
+<td>舉球在 1、3、2</td>
+<td>扛兩輪（舉 3、2）</td>
+<td>左中右都要接發；舉 1 時先在右邊打</td>
+<td>攻擊和接發都全面的大砲</td>
+</tr>
+<tr>
+<td>砲2</td>
+<td>舉球在 6、5、4</td>
+<td>扛一輪（舉 4）</td>
+<td>主要接左邊</td>
+<td>攻擊強、左邊接發穩的大砲</td>
+</tr>
+<tr>
+<td>中1</td>
+<td>舉球在 1、6、2</td>
+<td>扛一輪（舉 2）</td>
+<td>舉 5 時要發球</td>
+<td>另一位攔中</td>
+</tr>
+<tr>
+<td>中2</td>
+<td>舉球在 5、4、3</td>
+<td>扛兩輪（舉 4、3）</td>
+<td>舉 3 時貼著舉球打 2 號位快攻或背</td>
+<td>攻擊比較好、能打舉球背後的攔中</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>砲1 放最好的大砲：</strong> 緊鄰舉球的大砲通常拿到最多攻擊機會（<a href="https://goldmedalsquared.com/post/volleyball-rotations/" target="_blank" rel="noopener">參考</a>）。但最會攻擊的人不一定最會接發，如果只有某一邊接得穩，放砲2 可以少被針對（<a href="https://testsite.coachingvb.com/?p=18424" target="_blank" rel="noopener">參考</a>）。</li>
+<li><strong>中2 放攻擊比較好的攔中：</strong> 在舉球旁邊的攔中通常拿到比較多攻擊，建議放最有效率的那一個（<a href="https://jvavolleyball.org/?p=52901" target="_blank" rel="noopener">參考</a>）。</li>
+<li><strong>舉球在前排時，攔中要多幫右邊：</strong> 這時前排右邊攔網的是舉球，對上的是對方的大砲。舉球常常比較矮，攔中和左邊的人要一起過去攔（<a href="https://www.theartofcoachingvolleyball.com/how-to-adjust-your-defense/" target="_blank" rel="noopener">參考</a>）。這三輪裡，中2 佔了兩輪。</li>
+</ul>
+<p><strong>自己上網查時要注意：</strong> 國外的 H1 就是我們的砲1，但他們的 M1 是「排在舉球前一個發球」的攔中，也就是我們的中2；他們的 M2 才是我們的中1。中1、中2 的叫法剛好反過來。</p></div></section>
+<section class="doc band" id="terms"><div class="wrap"><h2>名詞解釋、對照與參考資料</h2>
+<p><strong>名詞解釋</strong></p>
+<ul>
+<li><strong>到位／不到位：</strong> 看舉球接到第一球後還剩幾種選擇。左、中、右都能舉，還能舉快攻，叫到位；不能舉快攻、只能舉高球給大砲，是有點偏；連大砲都舉不到、只能把球送過網，或要由別人來舉，叫不到位。</li>
+<li><strong>助跑：</strong> 扣球前的起跑步伐，常見是三步或四步，最後兩步踏地起跳。</li>
+<li><strong>打點：</strong> 攻擊手在空中碰到球的位置。舉球要讓打點每次差不多，攻擊手才抓得到節奏。</li>
+<li><strong>快攻：</strong> 舉球傳出又低又快的球，攻擊手幾乎跟舉球同時起跳。依攻擊的位置分成四種：</li>
+<li><strong>A快：</strong> 在舉球前方約一步，最常見的快攻。</li>
+<li><strong>B快（短平快）：</strong> 在舉球前方約 2～3 公尺，球平行網子飛過去。</li>
+<li><strong>C快（背快）：</strong> 在舉球背後約一步，是 A快的反方向。</li>
+<li><strong>D快：</strong> 在舉球背後約 2 公尺，是 B快的反方向，比賽中比較少見。</li>
+<li><strong>背飛：</strong> 攔中從 3 號位往 2 號位跑，單腳起跳扣球。我們目前不打，這裡先認識。</li>
+<li><strong>誘餌：</strong> 沒拿到球的攻擊手照樣助跑起跳，讓對方攔網不知道球要給誰。</li>
+<li><strong>後排攻擊：</strong> 後排的人從 3m線後起跳扣球。</li>
+<li><strong>雙摳（兩人併攔）：</strong> 兩個人一起起跳攔網，手靠在一起不留縫。</li>
+<li><strong>縫：</strong> 兩個人中間沒有人負責的空隙，攔網和接發都會有。</li>
+<li><strong>機會球：</strong> 對方沒辦法攻擊、只能送回來的球，我們可以從容組織進攻。</li>
+<li><strong>直線／斜線：</strong> 攻擊的方向。沿著邊線打叫直線，斜斜打向對角叫斜線。</li>
+<li><strong>保護（cover）：</strong> 隊友扣球時圍過去，準備接被攔回來的球。</li>
+</ul>
+<p><strong>名詞對照</strong></p>
+<p>自己上網查資料時，同一個位置可能有不同叫法。特別注意：中國大陸的「副攻」指的是攔中，跟我們隊上說的副攻不一樣。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>我們隊上</th>
+<th>其他常見叫法</th>
+<th>英文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>舉球</td>
+<td>舉球員、二傳</td>
+<td>Setter (S)</td>
+</tr>
+<tr>
+<td>大砲（砲）</td>
+<td>主攻、大砲</td>
+<td>Outside hitter (OH)</td>
+</tr>
+<tr>
+<td>攔中（中）</td>
+<td>快攻、中間、大陸稱副攻</td>
+<td>Middle blocker (MB)</td>
+</tr>
+<tr>
+<td>副攻（背）</td>
+<td>舉對、輔舉、大陸稱接應</td>
+<td>Opposite (OPP)</td>
+</tr>
+<tr>
+<td>自由</td>
+<td>自由球員</td>
+<td>Libero (L)</td>
+</tr>
+<tr>
+<td>砲1／砲2</td>
+<td>第一大砲／第二大砲</td>
+<td>H1／H2（OH1／OH2），編號一樣</td>
+</tr>
+<tr>
+<td>中1／中2</td>
+<td>—</td>
+<td>M2／M1，編號剛好相反：國外的 M1 是我們的中2</td>
+</tr>
+</tbody>
+</table></div>
+<p>參考資料：</p>
+<ul>
+<li><a href="https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN-v05.pdf" target="_blank" rel="noopener">FIVB 官方排球規則 2025–2028</a>：站位、位置錯誤、後排攻擊、自由球員</li>
+<li><a href="https://goldmedalsquared.com/post/volleyball-rotations/" target="_blank" rel="noopener">Gold Medal Squared：Volleyball Rotations</a>：5-1 各位置的分工</li>
+<li><a href="https://hoopsking.com/blogs/default-blog/volleyball-serve-receive-drills-formations" target="_blank" rel="noopener">Hoops King：Serve Receive Formations</a>：3 人接發</li>
+<li><a href="https://www.dcard.tw/f/sport/p/845845" target="_blank" rel="noopener">Dcard：排球基本站位輪轉教學</a>：系隊 5-1 單舉實例</li>
+<li><a href="https://volleyball-rotation-azure.vercel.app/" target="_blank" rel="noopener">排球輪轉板</a>：隊上的站位圖與比賽紀錄工具</li>
+</ul></div></section>
+
+<section class="quiz band" id="quiz">
+<div class="wrap">
+<h2>測驗：確認自己有吸收</h2>
+<p class="lead">全隊共通 11 題，再選你的位置做 4 題，大約 5～7 分鐘。不計分、不排名，可以一直重做。</p>
+<div class="qr" id="qr" aria-hidden="true"></div>
+<div class="qc" id="qc" aria-live="polite"></div>
+</div>
+</section>
+<footer>整理：宋靜涵</footer>
+
+<script>
+{
+const ORDER=['舉','砲1','中1','背','砲2','中2'];
+const NAME={'舉':'舉球','砲1':'砲1（大砲）','砲2':'砲2（大砲）','中1':'中1（攔中）','中2':'中2（攔中）','背':'背（副攻）','自由':'自由'};
+const CARD={'舉':['card-setter','舉球'],'砲1':['card-oh','大砲'],'砲2':['card-oh','大砲'],'中1':['card-mb','攔中'],'中2':['card-mb','攔中'],'背':['card-opp','副攻'],'自由':['card-lib','自由']};
+const RECV={
+1:{'背':[.13,.16],'中1':[.47,.16],'砲1':[.80,.55],'舉':[.90,.70],'砲2':[.18,.65],'L':[.52,.77]},
+6:{'背':[.62,.08],'舉':[.56,.19],'中1':[.70,.35],'砲2':[.16,.59],'L':[.48,.73],'砲1':[.83,.65]},
+5:{'中2':[.13,.12],'舉':[.07,.26],'背':[.87,.17],'砲2':[.20,.66],'砲1':[.50,.81],'L':[.82,.71]},
+4:{'中2':[.15,.10],'舉':[.08,.26],'砲1':[.18,.60],'砲2':[.51,.72],'L':[.82,.64],'背':[.93,.83]},
+3:{'舉':[.50,.10],'中2':[.62,.23],'砲1':[.17,.60],'L':[.53,.71],'砲2':[.87,.65],'背':[.73,.89]},
+2:{'中1':[.07,.12],'舉':[.89,.13],'砲1':[.16,.64],'砲2':[.52,.66],'L':[.86,.58],'背':[.34,.89]}};
+const PASS={1:['砲2','自由','砲1'],6:['砲2','自由','砲1'],5:['砲2','砲1','自由'],4:['砲2','砲1','自由'],3:['砲1','自由','砲2'],2:['砲1','砲2','自由']};
+const ROTNOTE={
+1:'前排的背和砲1 先打一顆，之後交換位置：背回右邊、砲1 回左邊。',
+6:'前排三個攻擊手：砲2、背、中1。',
+5:'前後關係：砲2 是前排 3 號位，要比後排的砲1 靠網。',
+4:'舉球在前排，只有兩個攻擊手；後排的砲2 和背也可以準備後排攻擊。',
+3:'舉球在前排，只有兩個攻擊手；中2 貼著舉球打 2 號位快攻或背。',
+2:'舉球在前排，只有兩個攻擊手。前後關係：砲1 是前排 3 號位，要比後排的砲2 靠網。'};
+const EXTRA={
+'舉':{f:'在前排：只有兩個攻擊手，要更注意分球，也要在右邊攔對方大砲。',b:'在後排：發球一出手就切入網前右邊；不能在 3m線內把整顆高於網的球直接打過網。'},
+'砲1':{1:'先在右邊打一顆，之後跟背換回左邊。',3:'只有兩個攻擊手，你是最主要的得分點。',2:'只有兩個攻擊手，你是最主要的得分點。'},
+'砲2':{4:'只有兩個攻擊手，你是最主要的得分點；也可以準備後排攻擊。'},
+'中1':{1:'快攻起點：直接在中間。',6:'快攻起點：從右邊上中間。',2:'快攻起點：從左邊斜切到中間。',5:'我們發球時，輪到你在 1 號位要自己發，失去發球權後自由再換你。'},
+'中2':{5:'快攻起點：從左邊斜切到中間。',4:'快攻起點：從左邊斜切到中間。',3:'貼著舉球，打 2 號位快攻或背。',2:'我們發球時，輪到你在 1 號位要自己發，失去發球權後自由再換你。'},
+'背':{1:'先在左邊打一顆，再跟砲換回右邊。',6:'從中間跑到右邊。',5:'先往後退，再上右邊。',4:'在後排，準備從右邊打後排攻擊。',3:'在後排，準備從右邊打後排攻擊。'},
+'自由':{f:'轉到 4 號位之前就要下場，讓攔中換回來。'}};
+const zoneOf=(k,s)=>((s-1+k)%6)+1;
+const FRONT=z=>z>=2&&z<=4;
+let rot=1,mode='recv',sel='舉';
+const svg=document.getElementById('court-svg'),panel=document.getElementById('panel');
+const X0=20,Y0=34,CW=260,CH=270;
+const pos=([x,y])=>[X0+CW*Math.min(.94,Math.max(.06,x)),Y0+CH*y];
+function players(s){
+  const zs={};ORDER.forEach((r,k)=>zs[r]=zoneOf(k,s));
+  const backMid=['中1','中2'].find(m=>!FRONT(zs[m]));
+  return {zs,backMid};
+}
+function basePos(r,zs,backMid){
+  if(r==='自由')return[.2,.72];
+  const front=FRONT(zs[r]);
+  if(front){if(r.startsWith('砲'))return[.17,.1];if(r.startsWith('中'))return[.5,.1];return[.83,.1]}
+  if(r.startsWith('砲'))return[.5,.85];return[.8,.72];
+}
+function drawCourt(){
+  const {zs,backMid}=players(rot);
+  let h=`<rect x="${X0-12}" y="${Y0-8}" width="${CW+24}" height="${CH+20}" rx="10" fill="var(--floor2)"/>`+
+  `<rect x="${X0}" y="${Y0}" width="${CW}" height="${CH}" fill="var(--floor)" stroke="#fff" stroke-width="2.5"/>`+
+  `<line x1="${X0}" y1="${Y0+CH/3}" x2="${X0+CW}" y2="${Y0+CH/3}" stroke="#fff" stroke-width="2" stroke-dasharray="6 4"/>`+
+  `<line x1="${X0-14}" y1="${Y0}" x2="${X0+CW+14}" y2="${Y0}" stroke="#fff" stroke-width="5"/>`+
+  `<text x="${X0+CW/2}" y="${Y0-12}" text-anchor="middle" font-size="11" fill="var(--ink)">網子（對手在上面）</text>`+
+  `<text x="${X0+CW-4}" y="${Y0+CH/3-4}" text-anchor="end" font-size="9" fill="#fff">3m線</text>`;
+  const zl={4:[.17,.2],3:[.5,.2],2:[.83,.2],5:[.17,.5],6:[.5,.5],1:[.83,.5]};
+  if(mode==='base')for(const z in zl){const [x,y]=pos(zl[z]);h+=`<text x="${x}" y="${y+8}" text-anchor="middle" font-size="22" font-weight="900" fill="rgba(255,255,255,.35)">${z}</text>`}
+  const foot=`<text x="${X0+CW-2}" y="${Y0+CH+28}" text-anchor="end" font-size="10" fill="var(--soft)">${mode==='recv'?'發球瞬間的接發站位':'發球後的固定位置'}・前排底色為綠</text>`+(sel===backMid?`<text x="${X0+CW-2}" y="${Y0+CH+44}" text-anchor="end" font-size="10" fill="var(--ink)" font-weight="700">${backMid} 在場下（自由替她）</text>`:'');
+  if(!svg.querySelector('#bg')){svg.innerHTML='<g id="bg"></g><g id="toks"></g>';}
+  svg.querySelector('#bg').innerHTML=h+foot;
+  const tg=svg.querySelector('#toks');
+  ORDER.concat(['自由']).forEach(r=>{
+    let g=tg.querySelector(`[data-r="${r}"]`);
+    if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('data-r',r);g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',NAME[r]);tg.appendChild(g);
+      const f=()=>{sel=g.dataset.r;render()};g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}});}
+    if(r===backMid){g.style.display='none';return}
+    g.style.display='';
+    const key=r==='自由'?'L':r;
+    const p=mode==='recv'?RECV[rot][key]:basePos(r,zs,backMid);
+    const [x,y]=pos(p);
+    const front=r!=='自由'&&FRONT(zs[r]);
+    const sub=r==='自由'?`替${backMid}`:(front?'前排':'');
+    const isSel=sel===r;
+    g.setAttribute('class',`tok${sel&&!isSel?' dim':''}${isSel?' sel':''}`);
+    g.style.transform=`translate(${x}px,${y}px)`;
+    g.innerHTML=`<circle r="18" fill="${front?'#d8f2df':'#fff'}"/>`+(isSel?'<circle class="ring" r="23"/>':'')+`<text text-anchor="middle" y="${sub?2:5}">${r}</text>`+(sub?`<text class="sub" text-anchor="middle" y="12">${sub}</text>`:'');
+  });
+}
+function duty(r,s,zs,backMid){
+  const p=PASS[s],side=['左邊','中間','右邊'];
+  const i=p.indexOf(r);
+  if(r==='自由'){const j=p.indexOf('自由');return`接發，負責${side[j]}`}
+  if(r===backMid)return'在場下，自由替你接發；注意輪到你回前排時要換回來';
+  if(i>=0)return`接發，負責${side[i]}`;
+  if(r==='舉'&&!FRONT(zs[r]))return'不接發，發球一出手就切入網前右邊';
+  return'不接發：盯貼網小球、喊 In / Out，準備攻擊';
+}
+function after(r,zs,backMid){
+  if(r==='自由')return'後排左邊：防守、接機會球';
+  if(r===backMid)return'在場下';
+  const f=FRONT(zs[r]);
+  if(f){if(r.startsWith('砲'))return'前排左邊：攻擊、攔對方的背';if(r.startsWith('中'))return'前排中間：快攻、中間攔網';if(r==='舉')return'前排右邊：舉球、攔對方大砲';return'前排右邊：攻擊、攔對方大砲'}
+  if(r.startsWith('砲'))return'後排中間：防守，可準備後排攻擊';
+  if(r==='舉')return'後排右邊，切入網前舉球';
+  return'後排右邊：防守，可準備後排攻擊';
+}
+function drawPanel(){
+  const {zs,backMid}=players(rot);
+  const fr=[4,3,2].map(z=>ORDER.find(r=>zs[r]===z)),bk=[5,6,1].map(z=>ORDER.find(r=>zs[r]===z));
+  const two=FRONT(zs['舉']);
+  let h=`<h2>舉球在 ${rot} 號位</h2>${two?'<span class="tag">只有兩個攻擊手</span>':'<span class="tag">三個攻擊手</span>'}`;
+  h+=`<div class="who" role="group" aria-label="選位置">${['舉','砲1','砲2','中1','中2','背','自由'].map(r=>`<button class="chip" data-r="${r}" aria-pressed="${sel===r}">${r}</button>`).join('')}</div>`;
+  if(sel){
+    const r=sel,ex=EXTRA[r]||{};
+    let where;
+    if(r==='自由')where=`後排，替 ${backMid} 上場`;
+    else where=`${FRONT(zs[r])?'前排':'後排'}・${zs[r]} 號位`;
+    let note=ex[rot]||'';
+    if(r==='舉')note=two?ex.f:ex.b;
+    if(r==='自由')note=ex.f;
+    const [cid,cname]=CARD[r];
+    h+=`<div class="pl"><h3>${NAME[r]}</h3><dl><dt>這一輪</dt><dd>${where}</dd><dt>發球瞬間</dt><dd>${duty(r,rot,zs,backMid)}</dd><dt>發球後</dt><dd>${after(r,zs,backMid)}</dd>${note?`<dt>要注意</dt><dd>${note}</dd>`:''}</dl><p class="hint"><a href="#${cid}">看完整的${cname}卡</a></p></div>`;
+  }else{h+='<p class="hint">點球場上的人，或上面的按鈕，看她這一輪要做什麼。</p>'}
+  h+=`<div class="sec"><h4>這一輪的輪轉位置</h4><div class="rows">${fr.map((r,i)=>`<div class="front"><small>${[4,3,2][i]} 號位</small>${r}</div>`).join('')}${bk.map((r,i)=>`<div><small>${[5,6,1][i]} 號位</small>${r===backMid?r+'→自由':r}</div>`).join('')}</div><p class="hint">${ROTNOTE[rot]}</p></div>`;
+  panel.innerHTML=h;
+  panel.querySelectorAll('.who .chip').forEach(b=>b.addEventListener('click',()=>{sel=sel===b.dataset.r?null:b.dataset.r;render()}));
+}
+function drawRots(){
+  const el=document.getElementById('rots');
+  el.innerHTML=[1,6,5,4,3,2].map(s=>`<button class="chip" data-s="${s}" aria-pressed="${s===rot}" aria-label="舉球在${s}號位">${s}</button>`).join('');
+  el.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{rot=+b.dataset.s;render()}));
+}
+const SEQ=[1,6,5,4,3,2];
+const step=d=>{rot=SEQ[(SEQ.indexOf(rot)+d+6)%6];render()};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+const mr=document.getElementById('m-recv'),mb=document.getElementById('m-base');
+mr.addEventListener('click',()=>{mode='recv';render()});
+mb.addEventListener('click',()=>{mode='base';render()});
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea'))return;
+  const c=document.getElementById('court').getBoundingClientRect();
+  if(c.bottom<0||c.top>innerHeight)return;
+  if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);
+});
+const hb=document.getElementById('howbox');if(innerWidth>=700)hb.open=true;
+let tx=null,ty=null;svg.addEventListener('touchstart',e=>{const p=e.touches[0];tx=p.clientX;ty=p.clientY},{passive:true});
+svg.addEventListener('touchend',e=>{if(tx===null)return;const p=e.changedTouches[0],dx=p.clientX-tx,dy=p.clientY-ty;tx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1)},{passive:true});
+function render(){mr.setAttribute('aria-pressed',mode==='recv');mb.setAttribute('aria-pressed',mode==='base');drawRots();drawCourt();drawPanel()}
+render();
+}
+{
+const P1=[
+{q:"我們的發球順序（從舉球開始）是？",a:"舉 → 砲1 → 中1 → 背 → 砲2 → 中2",w:["舉 → 中1 → 砲1 → 背 → 中2 → 砲2","舉 → 背 → 砲1 → 中1 → 砲2 → 中2"],e:"口訣「舉 → 砲 → 中」。發球順序錯了就是輪轉錯誤，直接失分，場上場下都要幫忙盯。",r:"代號表"},
+{q:"發球那一瞬間，你站在 6 號位，不能越過誰？",a:"正前方的 3 號位，和左右兩邊的 5、1 號位",w:["場上每一個人","只有發球的人"],e:"只要跟緊鄰的人比：後排要比正前方離網更遠，左右順序也不能交叉。只限發球那一瞬間，球一發出去就跑到自己的位置。發球隊和接發隊都要遵守。",r:"三條規則 第 1 條"},
+{q:"攔中輪到 1 號位、剛好輪到我們發球，誰發球？",a:"攔中自己",w:["自由","舉球"],e:"自由不能發球。攔中先發，失去發球權後自由再上場換她。",r:"三條規則 第 3 條"},
+{q:"輪到你發球，哪一個做法最對？",a:"先求發進，發完馬上回到自己的防守位置",w:["每球都全力發強球，發完看球落在哪","發得越快越好，不用管發到哪"],e:"發球是唯一完全由自己控制的一球。先減少失誤、逼對方一定要接，再求發到對的地方。",r:"位置卡・全隊共通：發球"},
+{q:"對方發球過來，你是舉球、攔中或副攻，要做什麼？",a:"不接發，盯貼網小球、幫忙喊 In / Out，準備攻擊（舉球切入舉球位）",w:["跟大砲一起接發","站著看接發的人接"],e:"接發只由兩個大砲和自由負責，其他人的工作是提早準備進攻。",r:"接發球"},
+{q:"球飛到兩個接發員中間，該怎麼辦？",a:"事前說好誰接，接之前先喊「我來」",w:["讓給對方接，不要撞在一起","兩個人一起去接，比較保險"],e:"兩個人一起讓球落地，是最可惜的失分。離球近的人在前面接，遠的人在後面補。",r:"接發球、位置卡・自由"},
+{q:"第一球剛好被舉球接到，接下來怎麼辦？",a:"舉球大聲喊，由事前說好的人（通常是副攻）舉第二球",w:["舉球自己再追過去舉","直接把球打回對面"],e:"同一個人不能連碰兩次。替補舉球是誰，要在比賽前說好。",r:"位置卡・舉球、副攻"},
+{q:"你在後排，下面哪一個動作是合法的？",a:"從 3m線後面起跳扣球",w:["跑到網前跟攔中一起攔網","跑到 3m線內起跳，把高於網的球扣過去"],e:"後排不管跑到哪裡都還是後排：不能攔網，攻擊要從 3m線後起跳。不確定自己是前排還後排，發球前先看一下。",r:"三條規則 第 2 條"},
+{q:"球在對方那邊時，前排要做什麼；球過來我們這邊時呢？",a:"在對方那邊準備攔網；到我們這邊就退開準備攻擊",w:["都留在網前","在對方那邊退開；到我們這邊才上網"],e:"口訣「球在對方 → 攔；球在我們 → 退」。攔完網沒退開，就沒有助跑可以攻擊。",r:"攻防換位"},
+{q:"大砲在左邊扣球時，哪兩個人要貼近保護（cover）？",a:"攔中、後排左（自由）",w:["舉球、後排中","不用保護，大家退開看球"],e:"我們用兩短三長：攔中和自由離大砲最近，貼近保護；舉球剛舉完球來不及過去，跟後排一起守長，不要往裡面擠。",r:"位置卡・全隊共通：保護攻擊手"},
+{q:"對方送來一顆機會球，原則上怎麼處理？",a:"原則上自由接；不管誰接，接之前都要先喊",w:["離球最遠的人接","舉球接，比較好組織進攻"],e:"先喊，其他人才知道要退開準備攻擊；球落在別人附近就直接接。",r:"位置卡・全隊共通：機會球"}
+];
+const P2={
+"舉球":[
+{q:"我們接發時，對方發球一出手，你要做什麼？",a:"馬上跑到網前偏右的舉球位置，面向大砲位等球",w:["先站在原位，等第一球接起來再過去","跟大砲一起準備接發"],e:"越早到位，第一球就越有地方可以傳。",r:"位置卡・舉球"},
+{q:"你在前排，對方要進攻時，你主要攔誰？",a:"站在右邊，攔對方的大砲",w:["對方的攔中","不用攔，退後準備舉第二球"],e:"前排三個人都要攔，你在右邊，對面就是對方的大砲。攔完馬上回到舉球位置。",r:"位置卡・舉球"},
+{q:"你在後排，球被接得很近網、整顆在網子上方，可以怎麼處理？",a:"跳起來舉給隊友可以，但不能把球直接吊或打過網",w:["直接吊過網，對方來不及","不能跳，只能站著舉"],e:"後排在 3m線內把高於網的球送過網就是犯規，跳舉給隊友沒問題。",r:"三條規則 第 2 條"},
+{q:"你在前排、場上只剩兩個攻擊手時，球怎麼分？",a:"兩個人都要舉，讓對方猜不到",w:["只舉給最穩的那一個","自己吊球最保險"],e:"只舉一個人，對方三個人都會去攔她。輪流分配，最好的攻擊手也才打得進。",r:"位置卡・舉球"}],
+"大砲":[
+{q:"你是砲2，接發主要負責哪一塊？",a:"主要接左邊",w:["左、中、右都要接","不用接發"],e:"砲1 要接左、中、右三塊；砲2 主要接左邊，其他交給自由。",r:"位置卡・同一個位置的兩個人，差在哪裡"},
+{q:"你剛接完發球（或攔完網），下一步要做什麼？",a:"往後、往邊線外退，拉出助跑距離",w:["留在原地等舉球叫你","跑到網前等球"],e:"沒有助跑就跳不高、打不重。接完、攔完都先退開，再衝進來扣。",r:"位置卡・大砲"},
+{q:"你在前排左邊攔網，主要攔對方誰？",a:"跟攔中一起，攔對方的副攻（背）",w:["對方的大砲","不攔，退後防守"],e:"你在左邊，對面就是對方右邊的背。跟攔中雙摳，不要留縫。",r:"位置卡・大砲"},
+{q:"你轉到後排，防守時主要站哪裡？",a:"後排中間",w:["後排右邊","網前"],e:"後排的大砲顧中間，左邊交給自由、右邊交給副攻或舉球。也可以從 3m線後準備後排攻擊。",r:"位置卡・大砲"}],
+"攔中":[
+{q:"這一球舉球不會舉給你，你還要跑快攻嗎？",a:"要，每一球都要跑，把對方的攔網拉過來",w:["不用，等舉給我再跑","站在網前看就好"],e:"你每球都跑，對方攔中就不敢離開，大砲才打得進。",r:"位置卡・攔中"},
+{q:"對方舉球要出手了，攔網時你先看什麼？",a:"看對方舉球的手和身體方向，再移動去跟邊線的人雙摳",w:["只看球","看對方的大砲"],e:"早一步判斷球往哪邊，才來得及移過去。跟旁邊的人中間不能有縫。",r:"位置卡・攔中"},
+{q:"你轉到後排，接下來會發生什麼？",a:"自由上場換你；在場邊看對手，自由要轉到前排前，你先到替換區準備換回來",w:["一樣留在場上防守","直接下場休息，等教練叫"],e:"沒有注意到要換回來，自由就會轉到前排，造成犯規。（自己發球那一球除外，見第一部分第 3 題）",r:"三條規則 第 3 條"},
+{q:"攔網時你的手有碰到球，要做什麼？",a:"馬上大聲喊「touch」",w:["不用講，反正裁判會判","等球落地再跟隊友說"],e:"球碰到攔網的手再出界，是對方得分。你先喊，後排才知道這球不能放，要追。攔哪個方向則是比賽前就說好，不是臨時喊。",r:"位置卡・攔中"}],
+"副攻":[
+{q:"你在前排和後排，防守時分別主要站在哪？",a:"都在右邊（前排右、後排右）",w:["前排右、後排中","跟著球跑"],e:"副攻不接發，防守固定顧右邊。",r:"位置卡・副攻"},
+{q:"你在前排右邊攔網，主要攔對方誰？",a:"跟攔中一起，攔對方的大砲",w:["對方的副攻","對方的攔中"],e:"對方大部分球都會舉給大砲，你是攔她的第一道牆。",r:"位置卡・副攻"},
+{q:"舉球在 1 號位時，你的位置在前排左邊，第一波怎麼進攻？",a:"先在左邊攻，這一球結束後再跟大砲換位",w:["馬上跑到右邊才攻","不攻，讓給大砲"],e:"這一輪你和大砲站的位置反過來，第一球先就地進攻，之後再換回右邊。",r:"位置卡・副攻"},
+{q:"舉球在前排（3 號或 4 號位）時，你在後排，要做什麼？",a:"準備從 3m線後的右邊打後排攻擊",w:["只顧防守","幫忙接發"],e:"這幾輪前排只有兩個攻擊手，你的後排攻擊是第三個選擇。記得從 3m線後起跳。",r:"位置卡・副攻"}],
+"自由":[
+{q:"整場比賽，自由最重要的習慣是什麼？",a:"一直說話：叫球、喊 In / Out、提醒大家站位",w:["安靜專心接球","只在自己接球時出聲"],e:"你在後排看得到全場，大家都靠你的聲音知道球在哪。",r:"位置卡・自由"},
+{q:"接發時你主要負責哪裡？",a:"中間和右邊，大砲接不到的你補",w:["只接左邊","不接發，負責防守"],e:"大砲主要接左邊，你顧中間到右邊，範圍最大。",r:"位置卡・自由"},
+{q:"你在場上時，輪轉要轉到 4 號位（前排）了，怎麼辦？",a:"轉到前排之前就下場，讓攔中換回來",w:["繼續上去，站後面一點就好","換到別人的位置"],e:"自由不能在前排。看到快轉到 4 號位就先下場。",r:"位置卡・自由"},
+{q:"舉球沒辦法舉，第二球輪到你舉，怎麼舉才不會讓攻擊手犯規？",a:"在 3m線後可以用上手舉；在 3m線內就用低手舉",w:["隨便舉，能過去就好","一定要上手舉，比較準"],e:"自由在 3m線內用上手舉，隊友就不能把高於網的球扣過去。",r:"位置卡・自由"}]
+};
+
+const POS=[["舉球","分球、指揮第二球"],["大砲","接發＋主要得分"],["攔中","快攻、中間攔網"],["副攻","右邊攻擊、攔大砲"],["自由","接發、防守、喊話"]];
+const card=document.getElementById('qc'),rally=document.getElementById('qr');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const mk=q=>({...q,o:shuf([q.a,...q.w])});
+let S;
+const fresh=()=>({stage:'p1',pos:null,i:0,qs:P1.map(mk),pick:null,res1:[],res2:[]});
+function drawRally(){
+  let h='';
+  for(let k=0;k<15;k++){
+    if(k===11)h+='<span class="dot gap"></span>';
+    const p1=k<11,idx=p1?k:k-11,res=p1?S.res1[idx]:S.res2[idx];
+    const cur=(S.stage==='p1'&&p1&&idx===S.i)||(S.stage==='p2'&&!p1&&idx===S.i);
+    h+=`<span class="dot${res!==undefined?' done'+(res.ok?' ok':''):''}${cur?' now':''}"></span>`;
+  }
+  rally.innerHTML=h;
+}
+function drawQ(){
+  const q=S.qs[S.i],part=S.stage==='p1'?'第一部分・全隊共通':'第二部分・'+S.pos,tot=S.qs.length,done=S.pick!==null,ok=done&&q.o[S.pick]===q.a;
+  let h=`<div class="meta"><span>${esc(part)}</span><span><b>${S.i+1}</b> / ${tot}</span></div><h3>${esc(q.q)}</h3><div class="opts">`;
+  q.o.forEach((t,k)=>{let c='';if(done){if(t===q.a)c=' right';else if(k===S.pick)c=' wrong'}h+=`<button class="opt${c}" data-k="${k}"${done?' disabled':''}><span class="k">${'ABC'[k]}</span><span>${esc(t)}</span></button>`});
+  h+='</div>';
+  if(done){h+=`<div class="fb${ok?'':' bad'}"><strong>${ok?'答對了！':'差一點，正確答案是：'+esc(q.a)}</strong>${esc(q.e)}<div class="ref">手冊：${esc(q.r)}</div></div><div class="row"><button class="btn" id="qnext">${S.i===tot-1?(S.stage==='p1'?'選你的位置':'看結果'):'下一題'}</button></div>`}
+  card.innerHTML=h;
+  card.querySelectorAll('.opt:not([disabled])').forEach(b=>b.addEventListener('click',()=>{S.pick=+b.dataset.k;(S.stage==='p1'?S.res1:S.res2)[S.i]={q:q.q,a:q.a,r:q.r,ok:q.o[S.pick]===q.a};render();const n=document.getElementById('qnext');if(n)n.focus({preventScroll:true})}));
+  const n=document.getElementById('qnext');
+  if(n)n.addEventListener('click',()=>{if(S.i<tot-1){S.i++;S.pick=null}else if(S.stage==='p1')S.stage='pick';else S.stage='end';render();card.scrollIntoView({block:'nearest',behavior:'smooth'})});
+}
+function drawPick(){
+  const ok=S.res1.filter(r=>r.ok).length;
+  let h=`<div class="meta"><span>第一部分完成</span><span>答對 <b>${ok}</b> / 11</span></div><h3>接下來選你的位置（或想練的位置）</h3><div class="poss">`;
+  POS.forEach(([n,d])=>h+=`<button class="pos" data-p="${n}"><b>${n}</b><span>${d}</span></button>`);
+  card.innerHTML=h+'</div><p class="note">每個位置 4 題，都是那個位置在場上要做的事。</p>';
+  card.querySelectorAll('.pos').forEach(b=>b.addEventListener('click',()=>{S.pos=b.dataset.p;S.stage='p2';S.i=0;S.pick=null;S.qs=P2[S.pos].map(mk);S.res2=[];render()}));
+}
+function drawEnd(){
+  const o1=S.res1.filter(r=>r.ok).length,o2=S.res2.filter(r=>r.ok).length,wrong=[...S.res1,...S.res2].filter(r=>!r.ok);
+  let h=`<div class="meta"><span>做完了</span><span>位置：<b>${esc(S.pos)}</b></span></div><h3>${wrong.length?'把答錯的題目回去手冊看一下':'全部答對，觀念很清楚！'}</h3><div class="score"><div><b>${o1}/11</b>全隊共通</div><div><b>${o2}/4</b>${esc(S.pos)}</div></div>`;
+  if(wrong.length)h+='<ul class="list">'+wrong.map(r=>`<li><div class="q">${esc(r.q)}</div><div>正確答案：${esc(r.a)}</div><div class="r">手冊：${esc(r.r)}</div></li>`).join('')+'</ul>';
+  h+=`<p class="note">上場時每一球問自己三件事：我現在是前排還是後排？球在誰那邊？我要喊什麼？過兩週再做一次，看看上次錯的有沒有變對。</p><div class="row"><button class="btn ghost" id="qother">換一個位置做</button><button class="btn" id="qagain">全部重做</button></div>`;
+  card.innerHTML=h;
+  document.getElementById('qagain').addEventListener('click',()=>{S=fresh();render()});
+  document.getElementById('qother').addEventListener('click',()=>{S.stage='pick';render()});
+}
+function render(){drawRally();if(S.stage==='pick')drawPick();else if(S.stage==='end')drawEnd();else drawQ()}
+S=fresh();render();
+}
+</script>
+</body>
+</html>
