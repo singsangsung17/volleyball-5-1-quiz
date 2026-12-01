@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>單舉站位手冊</title>
+<script>try{const v=localStorage.getItem("theme");if(v==="light"||v==="dark")document.documentElement.setAttribute("data-mode",v)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
@@ -13,30 +14,46 @@
    COLOUR court blue band, orange court floor, white text pages, volleyball yellow for the selected player
    TYPE Noto Sans TC 900 titles, Noto Sans TC text
    LAYOUT laptop: court left, rotation + player panel right; phone: title, court, controls, panel */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1626);--band:light-dark(#1d4f91,#132c52);--ink:light-dark(#14202f,#e8eef7);--soft:light-dark(#566477,#a6b3c5);--card:light-dark(#ffffff,#16233a);--line:light-dark(#d9e0ea,#2a3a55);--opt:light-dark(#f3f6fa,#1d2c46);--yel:#ffc928;--floor:#e9853a;--floor2:#d9742b;--ok:light-dark(#1d8a4e,#4cc884);--okbg:light-dark(#e4f5ea,#173a2a);--no:light-dark(#c8352a,#ff7a6e);--nobg:light-dark(#fbe7e5,#3e1f22)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{--yel:#ffc928;--floor:#e9853a;--floor2:#d9742b;--bg:#ffffff;--band:#1d4f91;--acc:#1d4f91;--ink:#14202f;--soft:#566477;--card:#ffffff;--line:#d9e0ea;--opt:#f3f6fa;--ok:#1d8a4e;--okbg:#e4f5ea;--no:#c8352a;--nobg:#fbe7e5;--link:#1d4f91;--hl:#fff8e0;--frontbg:#e2f0e6;--sum:#1d4f91;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-mode=light]):not([data-theme=light]){--bg:#0d1626;--band:#132c52;--acc:#3b7ddd;--ink:#e8eef7;--soft:#a6b3c5;--card:#16233a;--line:#2a3a55;--opt:#1d2c46;--ok:#4cc884;--okbg:#173a2a;--no:#ff7a6e;--nobg:#3e1f22;--link:#8fbaf5;--hl:#2a2410;--frontbg:#1d3a2b;--sum:#8fbaf5;color-scheme:dark}}
+:root[data-theme=dark]:not([data-mode=light]){--bg:#0d1626;--band:#132c52;--acc:#3b7ddd;--ink:#e8eef7;--soft:#a6b3c5;--card:#16233a;--line:#2a3a55;--opt:#1d2c46;--ok:#4cc884;--okbg:#173a2a;--no:#ff7a6e;--nobg:#3e1f22;--link:#8fbaf5;--hl:#2a2410;--frontbg:#1d3a2b;--sum:#8fbaf5;color-scheme:dark}
+:root[data-mode=dark]{--bg:#0d1626;--band:#132c52;--acc:#3b7ddd;--ink:#e8eef7;--soft:#a6b3c5;--card:#16233a;--line:#2a3a55;--opt:#1d2c46;--ok:#4cc884;--okbg:#173a2a;--no:#ff7a6e;--nobg:#3e1f22;--link:#8fbaf5;--hl:#2a2410;--frontbg:#1d3a2b;--sum:#8fbaf5;color-scheme:dark}
+:root[data-mode=light]{--bg:#ffffff;--band:#1d4f91;--acc:#1d4f91;--ink:#14202f;--soft:#566477;--card:#ffffff;--line:#d9e0ea;--opt:#f3f6fa;--ok:#1d8a4e;--okbg:#e4f5ea;--no:#c8352a;--nobg:#fbe7e5;--link:#1d4f91;--hl:#fff8e0;--frontbg:#e2f0e6;--sum:#1d4f91;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
-a{color:light-dark(#1d4f91,#8fbaf5)}
+a{color:var(--link)}
 .wrap{max-width:1100px;margin:0 auto}
 .band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
 nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px;font-weight:500}
 nav a:hover,nav a:focus-visible{background:var(--opt);outline:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top h1{margin:0}
+.theme{flex:none;font:inherit;font-size:14px;font-weight:500;color:var(--ink);background:var(--opt);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:40px;cursor:pointer;white-space:nowrap}
+.theme:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+nav a.hot{background:var(--yel);color:#14202f;font-weight:700}
+#common{background:var(--hl);border-top:4px solid var(--yel)}
+#common .wrap{max-width:1100px}
+.lead2{color:var(--soft);margin:-6px 0 18px}
+.commons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.common{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--yel);border-radius:14px;padding:16px 18px}
+#common .common h3{margin:0 0 8px;padding-top:0;font-size:20px}
+.common p,.common li{font-size:15px}
+.common ul{padding-left:1.2em;margin:8px 0 0}
+.cbox{margin-top:14px;background:var(--hl);border-left:5px solid var(--yel);border-radius:10px;padding:10px 14px;font-size:15px}
+.cbox b{display:block}
 .hero{padding-top:clamp(22px,3vw,36px)}
 h1{font-weight:900;font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
 .lead{margin:0 0 6px;color:var(--soft);max-width:62ch}
 .how{margin:14px 0 0;padding:0;list-style:none;counter-reset:h;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .how li{counter-increment:h;background:var(--opt);border-radius:12px;padding:12px 14px 12px 48px;position:relative;font-size:15px;line-height:1.5}
-.how li::before{content:counter(h);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--band);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.how li::before{content:counter(h);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
 .how b{display:block;margin-bottom:2px}
 .howbox{margin-top:10px}
-.howbox summary{cursor:pointer;font-weight:700;color:var(--band);padding:10px 0;min-height:44px;list-style:revert}
-:root[data-theme=dark] .howbox summary{color:#8fbaf5}
+.howbox summary{cursor:pointer;font-weight:700;color:var(--sum);padding:10px 0;min-height:44px;list-style:revert}
 .rotbar{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
 .rl{flex:none;font-size:15px;color:var(--soft)}
 .rots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;flex:1}
@@ -60,7 +77,7 @@ h1{font-weight:900;font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing
 .tok.sel circle.ring{stroke:var(--yel);stroke-width:4;fill:none}
 .ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{font:inherit;font-size:15px;padding:8px 14px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.chip[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band);font-weight:700}
+.chip[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
 .chip:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .seg{display:flex;gap:0;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;display:flex}
 .seg .chip{border:0;border-radius:0}
@@ -70,7 +87,7 @@ h1{font-weight:900;font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing
 .rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 6px;text-align:center}
 .rows div{background:var(--opt);border-radius:10px;padding:6px 4px;font-size:15px}
 .rows div small{display:block;color:var(--soft);font-size:13px}
-.rows .front{background:light-dark(#e2f0e6,#1d3a2b)}
+.rows .front{background:var(--frontbg)}
 .pl{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
 .pl h3{margin:0 0 6px;font-size:19px}
 .pl dl{margin:0;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:6px 10px;font-size:15px}
@@ -78,11 +95,11 @@ h1{font-weight:900;font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing
 .pl dd{margin:0}
 .who{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}
 .who .chip{color:var(--ink);border-color:var(--line);font-size:14px;padding:6px 0;min-height:44px;border-radius:12px}
-.who .chip[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.who .chip[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
 .hint{font-size:14px;color:var(--soft);margin:8px 0 0}
 .doc{border-top:1px solid var(--line)}
 .doc .wrap{max-width:820px}
-.doc h2{font-size:clamp(24px,3.4vw,32px);line-height:1.2;margin:0 0 14px;letter-spacing:-.01em}
+.doc h2{font-size:clamp(24px,3.4vw,32px);line-height:1.2;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance}
 .doc h3{font-size:22px;margin:34px 0 10px;padding-top:6px}
 .doc p,.doc li{max-width:70ch}
 .doc table{border-collapse:collapse;width:100%;font-size:15px}
@@ -94,7 +111,7 @@ h1{font-weight:900;font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing
 .quiz .lead{margin-bottom:0}
 .qr{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 18px}
 .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:var(--card);flex:none}
-.dot.done{background:var(--band);border-color:var(--band)}
+.dot.done{background:var(--acc);border-color:var(--acc)}
 .dot.done.ok{background:var(--yel);border-color:var(--yel)}
 .dot.now{border-color:var(--yel);box-shadow:0 0 0 3px rgba(255,201,40,.35)}
 .dot.gap{width:2px;border:0;background:var(--line);border-radius:0;margin:0 4px}
@@ -115,7 +132,7 @@ h1{font-weight:900;font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing
 .fb strong{display:block;margin-bottom:4px}
 .fb .ref{margin-top:8px;font-size:14px;color:var(--soft)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;justify-content:flex-end}
-.btn{font:inherit;font-weight:700;border-radius:12px;padding:12px 22px;min-height:48px;cursor:pointer;border:2px solid var(--band);background:var(--band);color:#fff}
+.btn{font:inherit;font-weight:700;border-radius:12px;padding:12px 22px;min-height:48px;cursor:pointer;border:2px solid var(--acc);background:var(--acc);color:#fff}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .poss{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 .pos{font:inherit;text-align:left;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--opt);color:var(--ink);cursor:pointer;min-height:72px}
@@ -137,17 +154,17 @@ footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;text-align:ce
 </head>
 <body>
 <nav aria-label="章節"><div class="wrap">
-<a href="#court">互動球場</a><a href="#codes">代號</a><a href="#rules">三條規則</a><a href="#receive">接發球</a><a href="#base">攻防換位</a><a href="#cards">位置卡</a><a href="#terms">名詞</a><a href="#quiz">測驗</a>
+<a href="#court">互動球場</a><a href="#codes">代號</a><a href="#rules">三條規則</a><a href="#receive">接發球</a><a href="#base">攻防換位</a><a href="#common" class="hot">全隊共通</a><a href="#cards">位置卡</a><a href="#terms">名詞</a><a href="#quiz">測驗</a>
 </div></nav>
 
 <header class="hero band" id="court">
 <div class="wrap">
-<h1>單舉站位手冊</h1>
+<div class="top"><h1>單舉站位手冊</h1><button class="theme" id="theme" type="button" aria-label="切換深淺色"></button></div>
 <details class="howbox" id="howbox"><summary>怎麼使用這個網站</summary><ol class="how">
 <li><b>選輪轉</b>按「舉球在幾號位」，或用「上一輪／下一輪」一輪一輪看（電腦也可以按鍵盤左右鍵）。</li>
 <li><b>切換站位</b>「接發球」是對方發球時我們站的位置；「攻防預設」是球發出去之後、或我方發球時，大家固定要站的攻防位置。</li>
 <li><b>點自己的位置</b>點球場上的人，或位置按鈕，看她這一輪站哪、要做什麼、要注意什麼。</li>
-<li><b>往下讀觀念</b>規則、接發、位置卡都在下面，上方的選單可以直接跳過去。</li>
+<li><b>往下讀觀念</b>規則、接發、<b style="display:inline">全隊共通</b>、位置卡都在下面，上方的選單可以直接跳過去。全隊共通每個人都要看。</li>
 <li><b>最後做測驗</b>在頁面最下面，答錯的題目會告訴你回去看哪一段。</li>
 </ol></details>
 <div class="board">
@@ -360,29 +377,24 @@ footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;text-align:ce
 <li><strong>攔中和自由：</strong> 攔中轉到後排就跟自由換，讓自由上來接球。攔中在場下要隨時盯著場上狀況，輪到前排就準備再上場。</li>
 <li><strong>口訣：</strong> 球在對方那邊 → 前排準備攔網；球在我們這邊 → 退開準備攻擊。</li>
 </ul></div></section>
-<section class="doc band" id="cards"><div class="wrap"><h2>各位置責任卡</h2>
-<p>每張卡先寫「適合誰、先練什麼、上手標準」，再用同樣的順序寫：進攻、攔網、接發與防守、保護補位、喊話、常見錯誤，最後是「在我們隊上」的分工。前面整理自網路資料，是哪一隊都通用的職責；最後一段是照我們的站位。輪轉都用「舉球在幾號位」來說。</p>
-<p><strong>全隊共通：保護攻擊手(cover)(ㄎㄚˋ把)</strong></p>
-<p>隊友扣球時，其他人不要站著看，要圍過去準備接被攔回來的球。我們用「兩短三長」：離攻擊手最近、來得及過去的兩個人貼近（短），另外三個人守長、拉開站，不要往裡面擠。也有球隊用「三短兩長」，兩種都是常見的打法（<a href="https://www.sportplan.net/drills/Volleyball/trends/attack-coverage-protecting-hitter-block-2025-09.jsp" target="_blank" rel="noopener">參考</a>、<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6006527/" target="_blank" rel="noopener">參考</a>）。</p>
+<section class="doc band" id="common"><div class="wrap"><h2>全隊共通：不管打哪個位置都要會</h2><p class="lead2">這三件事每個人都會遇到，跟你打哪個位置無關。上場前先確定自己都懂。</p><div class="commons"><div class="common"><h3>保護攻擊手(cover)(ㄎㄚˋ把)</h3><p>隊友扣球時，其他人不要站著看，要圍過去準備接被攔回來的球。我們用「兩短三長」：離攻擊手最近、來得及過去的兩個人貼近（短），另外三個人守長、拉開站，不要往裡面擠。也有球隊用「三短兩長」，兩種都是常見的打法（<a href="https://www.sportplan.net/drills/Volleyball/trends/attack-coverage-protecting-hitter-block-2025-09.jsp" target="_blank" rel="noopener">參考</a>、<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6006527/" target="_blank" rel="noopener">參考</a>）。</p>
 <ul>
 <li>大砲在左邊打：攔中、後排左（自由）貼近；舉球剛舉完球來不及過去，跟後排中、後排右一起守長。</li>
 <li>背在右邊打：舉球、後排中貼近；攔中剛跑完快攻來不及過去，跟前排大砲、自由一起守長。</li>
 <li>攔中打快攻：兩邊的人（前排大砲和舉球）貼近夾著她；後排三個人守長，不要往裡面擠。</li>
-</ul>
-<p><strong>全隊共通：發球</strong></p>
-<p>除了自由，每個位置都要發球。發球是唯一完全由自己控制的一球，先求發進，再求發到對的地方。</p>
+</ul></div><div class="common"><h3>發球</h3><p>除了自由，每個位置都要發球。發球是唯一完全由自己控制的一球，先求發進，再求發到對的地方。</p>
 <ul>
 <li><strong>順序：</strong> 舉 → 砲1 → 中1 → 背 → 砲2 → 中2。自由不能發球，攔中輪到 1 號位要自己發。</li>
 <li><strong>先求發進：</strong> 剛開始打球的隊伍，重點是減少失誤、逼對方一定要接（<a href="https://www.theartofcoachingvolleyball.com/10-tips-for-youth-serving/" target="_blank" rel="noopener">參考</a>）。</li>
 <li><strong>再發到對的地方：</strong> 發給對方接發較弱的人、剛換上場的人、上一球失誤的人，或兩個接球員中間的縫（<a href="https://usavolleyball.org/resource/thoughts-on-service/" target="_blank" rel="noopener">參考</a>、<a href="https://www.theartofcoachingvolleyball.com/serving-to-the-seams/" target="_blank" rel="noopener">參考</a>）。</li>
 <li><strong>不要洩漏目標：</strong> 不管發哪裡，準備動作都一樣。</li>
 <li><strong>發完馬上進場：</strong> 發球後直接回到自己的防守位置，不要站在底線看球。</li>
-</ul>
-<p><strong>全隊共通：機會球</strong></p>
-<ul>
+</ul></div><div class="common"><h3>機會球</h3><ul>
 <li><strong>誰接：</strong> 原則上由自由接；球落在別人附近，就直接接起來，或由最有把握的人接。</li>
 <li><strong>一定要喊：</strong> 不管誰接，接之前都要先喊，其他人聽到就退開準備攻擊。</li>
-</ul>
+</ul></div></div></div></section>
+<section class="doc band" id="cards"><div class="wrap"><h2>各位置責任卡</h2>
+<p>每張卡先寫「適合誰、先練什麼、上手標準」，再用同樣的順序寫：進攻、攔網、接發與防守、保護補位、喊話、常見錯誤，最後是「在我們隊上」的分工。前面整理自網路資料，是哪一隊都通用的職責；最後一段是照我們的站位。輪轉都用「舉球在幾號位」來說。</p>
 <h3 id="card-setter">舉球：全隊的指揮</h3>
 <p>舉球負責第二球，每一次進攻由誰打、怎麼打，都是她決定的。</p>
 <ul>
@@ -642,6 +654,14 @@ footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;text-align:ce
 
 <script>
 {
+const b=document.getElementById('theme'),root=document.documentElement;
+const L={auto:'◐ 跟隨系統',light:'☀ 淺色',dark:'☾ 深色'},N={auto:'light',light:'dark',dark:'auto'};
+let v='auto';try{v=localStorage.getItem('theme')||'auto'}catch(e){}
+if(!L[v])v='auto';
+const set=x=>{v=x;if(x==='auto')root.removeAttribute('data-mode');else root.setAttribute('data-mode',x);b.textContent=L[x];try{localStorage.setItem('theme',x)}catch(e){}};
+set(v);b.addEventListener('click',()=>set(N[v]));
+}
+{
 const ORDER=['舉','砲1','中1','背','砲2','中2'];
 const NAME={'舉':'舉球','砲1':'砲1（大砲）','砲2':'砲2（大砲）','中1':'中1（攔中）','中2':'中2（攔中）','背':'背（副攻）','自由':'自由'};
 const CARD={'舉':['card-setter','舉球'],'砲1':['card-oh','大砲'],'砲2':['card-oh','大砲'],'中1':['card-mb','攔中'],'中2':['card-mb','攔中'],'背':['card-opp','副攻'],'自由':['card-lib','自由']};
@@ -649,7 +669,7 @@ const RECV={
 1:{'背':[.13,.16],'中1':[.47,.16],'砲1':[.80,.55],'舉':[.90,.70],'砲2':[.18,.65],'L':[.52,.77]},
 6:{'背':[.62,.08],'舉':[.56,.19],'中1':[.70,.35],'砲2':[.16,.59],'L':[.48,.73],'砲1':[.83,.65]},
 5:{'中2':[.13,.12],'舉':[.07,.26],'背':[.87,.17],'砲2':[.20,.66],'砲1':[.50,.81],'L':[.82,.71]},
-4:{'中2':[.15,.10],'舉':[.08,.26],'砲1':[.18,.60],'砲2':[.51,.72],'L':[.82,.64],'背':[.93,.83]},
+4:{'中2':[.13,.10],'舉':[.06,.26],'砲2':[.22,.60],'砲1':[.51,.72],'L':[.82,.64],'背':[.93,.83]},
 3:{'舉':[.50,.10],'中2':[.62,.23],'砲1':[.17,.60],'L':[.53,.71],'砲2':[.87,.65],'背':[.73,.89]},
 2:{'中1':[.07,.12],'舉':[.89,.13],'砲1':[.16,.64],'砲2':[.52,.66],'L':[.86,.58],'背':[.34,.89]}};
 const PASS={1:['砲2','自由','砲1'],6:['砲2','自由','砲1'],5:['砲2','砲1','自由'],4:['砲2','砲1','自由'],3:['砲1','自由','砲2'],2:['砲1','砲2','自由']};
@@ -751,6 +771,7 @@ function drawPanel(){
     const [cid,cname]=CARD[r];
     h+=`<div class="pl"><h3>${NAME[r]}</h3><dl><dt>這一輪</dt><dd>${where}</dd><dt>接發球</dt><dd>${duty(r,rot,zs,backMid)}</dd><dt>攻防預設</dt><dd>${after(r,zs,backMid)}</dd>${note?`<dt>要注意</dt><dd>${note}</dd>`:''}</dl><p class="hint"><a href="#${cid}">看完整的${cname}卡</a></p></div>`;
   }else{h+='<p class="hint">點球場上的人，或上面的按鈕，看她這一輪要做什麼。</p>'}
+  h+=`<div class="cbox"><b>不管打哪個位置都要會</b><a href="#common">發球、保護攻擊手（cover）、機會球 →</a></div>`;
   h+=`<div class="sec"><h4>這一輪的輪轉位置</h4><div class="rows">${fr.map((r,i)=>`<div class="front"><small>${[4,3,2][i]} 號位</small>${r}</div>`).join('')}${bk.map((r,i)=>`<div><small>${[5,6,1][i]} 號位</small>${r===backMid?r+'→自由':r}</div>`).join('')}</div><p class="hint">${ROTNOTE[rot]}</p></div>`;
   panel.innerHTML=h;
   panel.querySelectorAll('.who .chip').forEach(b=>b.addEventListener('click',()=>{sel=sel===b.dataset.r?null:b.dataset.r;render()}));
